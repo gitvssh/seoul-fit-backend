@@ -22,6 +22,8 @@ spec:
         app.kubernetes.io/part-of: seoul-fit
         app.kubernetes.io/environment: PLACEHOLDER
     spec:
+      # The application never calls the Kubernetes API.
+      automountServiceAccountToken: false
       imagePullSecrets:
         - name: seoul-fit-backend-harbor-pull
       securityContext:

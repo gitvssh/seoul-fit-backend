@@ -6,6 +6,7 @@ resources:
   - namespace.yaml
   # host: seoulfit.damecasol.com (websecure-seoulfit-public listener)
   - httproute.yaml
+  - networkpolicy.yaml
 images:
   - name: registry.damecasol.com/seoul-fit/backend
     newName: registry.damecasol.com/seoul-fit/backend

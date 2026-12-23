@@ -1,0 +1,71 @@
+# Least-privilege traffic for the backend pod only. One policy carries both
+# directions so the default deny and its exceptions always apply together.
+# The target and peers use explicit labels: this cluster's kube-router does not
+# honour an empty podSelector reliably. Peers behind a Service are matched as
+# pods because rules are evaluated after DNAT.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: seoul-fit-backend
+  labels:
+    app.kubernetes.io/part-of: seoul-fit
+spec:
+  podSelector:
+    matchLabels: {app.kubernetes.io/name: seoul-fit-backend}
+  policyTypes: [Ingress, Egress]
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels: {kubernetes.io/metadata.name: kube-system}
+          podSelector:
+            matchLabels: {app.kubernetes.io/name: traefik}
+        - podSelector:
+            matchLabels: {app.kubernetes.io/name: seoul-fit-fe}
+        # Metrics scrape of the http port.
+        - namespaceSelector:
+            matchLabels: {kubernetes.io/metadata.name: monitoring}
+          podSelector:
+            matchLabels: {app.kubernetes.io/name: prometheus}
+      ports:
+        - {protocol: TCP, port: 8080}
+  egress:
+    - to:
+        - namespaceSelector:
+            matchLabels: {kubernetes.io/metadata.name: kube-system}
+          podSelector:
+            matchLabels: {k8s-app: kube-dns}
+      ports:
+        - {protocol: UDP, port: 53}
+        - {protocol: TCP, port: 53}
+    - to:
+        - namespaceSelector:
+            matchLabels: {kubernetes.io/metadata.name: pg-prod}
+          podSelector:
+            matchLabels: {cnpg.io/cluster: pg-prod}
+      ports:
+        - {protocol: TCP, port: 5432}
+    - to:
+        - namespaceSelector:
+            matchLabels: {kubernetes.io/metadata.name: observability}
+          podSelector:
+            matchLabels: {app.kubernetes.io/name: otel-collector}
+      ports:
+        - {protocol: TCP, port: 4318}
+    # Public APIs only (Seoul open data uses 80 and 8088; Kakao and FCM 443).
+    - to:
+        - ipBlock:
+            cidr: 0.0.0.0/0
+            except:
+              - 0.0.0.0/8
+              - 10.0.0.0/8
+              - 100.64.0.0/10
+              - 127.0.0.0/8
+              - 169.254.0.0/16
+              - 172.16.0.0/12
+              - 192.168.0.0/16
+              - 224.0.0.0/4
+              - 240.0.0.0/4
+      ports:
+        - {protocol: TCP, port: 80}
+        - {protocol: TCP, port: 443}
+        - {protocol: TCP, port: 8088}
