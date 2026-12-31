@@ -20,7 +20,8 @@ RUN ./gradlew clean build -x test --no-daemon
 FROM eclipse-temurin:21-jre-alpine AS runtime
 
 # 클러스터 내부 수동 배치 트리거용 curl과 non-root 사용자
-RUN apk add --no-cache curl && \
+RUN apk upgrade --no-cache && \
+    apk add --no-cache curl && \
     addgroup -g 1000 appgroup && \
     adduser -D -u 1000 -G appgroup appuser
 
