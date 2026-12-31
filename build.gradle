@@ -24,6 +24,8 @@ configurations {
 ext['tomcat.version'] = '10.1.63'
 ext['netty.version'] = '4.1.142.Final'
 ext['spring-security.version'] = '6.5.11'
+ext['jackson-bom.version'] = '2.21.7'
+ext['postgresql.version'] = '42.7.12'
 
 repositories {
     mavenCentral()
@@ -64,6 +66,11 @@ dependencies {
         // the runtime classpath prints a plaintext discovery warning before the
         // structured logging system starts.
         exclude group: 'commons-logging', module: 'commons-logging'
+    }
+
+    constraints {
+        // opencsv 5.9 still asks for the vulnerable 1.9.4.
+        implementation 'commons-beanutils:commons-beanutils:1.11.0'
     }
 
     // google gson
