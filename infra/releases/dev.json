@@ -1,8 +1,8 @@
 {
-  "digest": "sha256:14a70114b61430ff9e40510aa5a908257193a9a7ffe0a017a71b07395d3d9150",
+  "digest": "sha256:be650818de66c2f858ab6daa0ceb0959a02908b510cbecdc14033811226122a8",
   "environment": "dev",
-  "image": "registry.damecasol.com/seoul-fit/backend:1eac3a7671ed46392715c8c11024559926dcf0f9",
+  "image": "registry.damecasol.com/seoul-fit/backend:3d1c0e177b8c63c92998c3940f6063f6d2071b0f",
   "schema_version": 1,
-  "service_version": "sha256:14a70114b61430ff9e40510aa5a908257193a9a7ffe0a017a71b07395d3d9150",
-  "source_sha": "1eac3a7671ed46392715c8c11024559926dcf0f9"
+  "service_version": "sha256:be650818de66c2f858ab6daa0ceb0959a02908b510cbecdc14033811226122a8",
+  "source_sha": "3d1c0e177b8c63c92998c3940f6063f6d2071b0f"
 }
