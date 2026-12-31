@@ -146,7 +146,7 @@ patches:
 
     def test_harbor_contract_is_exactly_project_scoped(self) -> None:
         self.assertEqual(
-            release.HARBOR_DOCUMENT, "/v1/kv/data/projects/seoul-fit/harbor-ci"
+            release.HARBOR_DOCUMENT, "/v1/kv/data/projects/seoul-fit-release/harbor-ci"
         )
         self.assertEqual(
             release.HARBOR_SOCKET,

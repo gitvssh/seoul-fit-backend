@@ -13,7 +13,7 @@ credential outside its temporary Docker configuration.
 - Docker with BuildKit is installed and the daemon is reachable
 - `XDG_RUNTIME_DIR=/run/user/$(id -u)` is owner-only
 - `/run/vault-proxy/seoul-fit-release-agent.sock` is healthy and returns HTTP
-  200 only for `kv/data/projects/seoul-fit/harbor-ci`; that document contains
+  200 only for `kv/data/projects/seoul-fit-release/harbor-ci`; that document contains
   exactly `username` and `password`
 - the Harbor robot can pull and push only `seoul-fit/backend`
 
